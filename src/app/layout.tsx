@@ -4,6 +4,8 @@ import './globals.css';
 import Navbar from '@/components/Navbar';
 import '../../node_modules/@fortawesome/fontawesome-free/css/all.min.css';
 import Footer from '@/components/Footer';
+import { Toaster } from 'sonner';
+import AuthSessionProvider from '@/components/SessionProvider';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -30,9 +32,12 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Navbar />
-        {children}
-        <Footer />
+        <AuthSessionProvider>
+          <Navbar />
+          {children}
+          <Toaster />
+          <Footer />
+        </AuthSessionProvider>
       </body>
     </html>
   );

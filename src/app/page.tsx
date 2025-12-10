@@ -23,7 +23,7 @@ export default function Home() {
               </p>
             </div>
             <Link href="/recipes">
-              <Button className="p-6 md:p-8 text-md md:text-xl">
+              <Button className="p-6 md:p-8 text-md md:text-xl cursor-pointer">
                 Start Exploring
               </Button>
             </Link>
@@ -120,7 +120,7 @@ export default function Home() {
                     table--fasts.
                   </p>
                   <Link href="/recipes">
-                    <Button>Browse Recipes</Button>
+                    <Button className="cursor-pointer">Browse Recipes</Button>
                   </Link>
                 </div>
                 <div className="w-1/5 flex justify-center">
