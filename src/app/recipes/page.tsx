@@ -37,7 +37,7 @@ const RecipesPage = async () => {
             <h1 className="text-3xl md:text-6xl text-primary text-center font-bold mb-4 p-4">
               Explore our simple, healthy recipes
             </h1>
-            <div className="mb-14 text-center">
+            <div className="mb-4 text-center">
               <p className="text-lg text-gray-500 max-w-150">
                 Discover eight quick, whole-food recipes that fit real-life
                 schedules and taste amazing. Use the search bar to find a recipe

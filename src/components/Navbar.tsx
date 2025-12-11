@@ -42,13 +42,21 @@ const Navbar = () => {
               </Link>
             </>
           ) : (
-            <Button
-              onClick={handleLogout}
-              className="cursor-pointer border-primary border"
-              variant="secondary"
-            >
-              Logout
-            </Button>
+            <>
+              <Button
+                onClick={handleLogout}
+                className="cursor-pointer border-primary border"
+                variant="secondary"
+              >
+                Logout
+              </Button>
+              <Link href="/recipes/new">
+                <Button className="cursor-pointer">
+                  <i className="fas fa-plus"></i>
+                  Publish
+                </Button>
+              </Link>
+            </>
           )}
         </div>
       </div>
