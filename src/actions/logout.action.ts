@@ -6,7 +6,6 @@ import { getServerSession } from 'next-auth';
 export default async function logoutAction() {
   try {
     const session = await getServerSession(authOptions);
-    console.log(session);
 
     if (!session) throw new Error('You must login first!');
 
@@ -19,7 +18,6 @@ export default async function logoutAction() {
     });
 
     const payload = await res.json();
-    console.log('payload', payload);
 
     if (!payload.status) throw new Error(payload.message);
 

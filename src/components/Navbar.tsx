@@ -10,11 +10,10 @@ const Navbar = () => {
 
   async function handleLogout() {
     const { payload } = await logoutAction();
-    console.log(payload);
     if (payload) signOut({ callbackUrl: '/' });
   }
   return (
-    <section className="bg-secondary shadow-sm shadow-gray-300 fixed w-full">
+    <section className="bg-secondary shadow-sm shadow-gray-300 fixed w-full z-9">
       <div className="w-full lg:w-[80%] mx-auto p-4 flex justify-between items-center">
         <div>
           <Link className="flex gap-2 items-center" href="/">

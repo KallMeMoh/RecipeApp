@@ -18,6 +18,16 @@ import {
   SelectValue,
 } from './ui/select';
 import RecipeCard from './RecipeCard';
+import { Button } from './ui/button';
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from './ui/empty';
+import Link from 'next/link';
 
 const RecipesSection = ({
   recipes: SSRecipes,
@@ -35,7 +45,6 @@ const RecipesSection = ({
     SSCategories
   );
   const [categoryId, setCategoryId] = useState(-1);
-  console.log(debouncedSearch, categoryId);
 
   useEffect(() => {
     (async () => {
@@ -45,7 +54,7 @@ const RecipesSection = ({
         if (error) {
           toast.error(error, {
             duration: 2000,
-            position: 'bottom-right',
+            position: 'top-center',
           });
         } else {
           setCategories(payload);
@@ -53,30 +62,59 @@ const RecipesSection = ({
       }
 
       if (!recipes) {
-        const { payload, error } = await getAllRecipes(
-          debouncedSearch,
-          categories && categoryId ? categories[categoryId].name : undefined
-        );
+        const { payload, error } = await getAllRecipes();
 
         if (error) {
           setIsLoading(false);
           setError(error);
         } else {
           setRecipes(payload);
-          console.log(payload);
         }
       }
       setIsLoading(false);
     })();
-  }, [categories, debouncedSearch]);
+  }, []);
+
+  useEffect(() => {
+    (async () => {
+      setIsLoading(true);
+      const { payload, error } = await getAllRecipes(
+        debouncedSearch,
+        categories && categoryId !== -1
+          ? categories[categoryId]?.name
+          : undefined
+      );
+
+      if (error) {
+        setError(error);
+      } else {
+        setRecipes(payload);
+        console.log(payload);
+      }
+      setIsLoading(false);
+
+      setIsLoading(false);
+    })();
+  }, [categories, debouncedSearch, categoryId]);
 
   if (error) {
-    return <section>hello world</section>;
+    return (
+      <section>
+        <div className="p-6">
+          <div className="flex items-center justify-center h-[50vh]">
+            <div>
+              <i className="fas fa-triangle-exclamation"></i>
+            </div>
+            <div>{error}</div>
+          </div>
+        </div>
+      </section>
+    );
   } else {
     return (
       <section>
         <div className="p-6">
-          <div className="flex justify-between">
+          <div className="flex justify-between mb-4">
             <div className="w-1/2">
               <InputGroup>
                 <InputGroupInput
@@ -98,7 +136,7 @@ const RecipesSection = ({
                     <SelectLabel>Categories</SelectLabel>
                     {categories?.map((category, i) => (
                       <SelectItem key={`${category.id}`} value={`${i}`}>
-                        {category.name}
+                        {i === 0 ? 'All' : category.name}
                       </SelectItem>
                     ))}
                   </SelectGroup>
@@ -111,13 +149,33 @@ const RecipesSection = ({
               <div className="loader"></div>
             </div>
           ) : (
-            <div className="flex">
-              {recipes ? (
+            <div className="flex min-h-[50vh] flex-wrap">
+              {recipes && recipes.length > 0 ? (
                 recipes.map((recipe) => (
-                  <RecipeCard key={Number(recipe.id)} recipe={recipe} />
+                  <RecipeCard key={String(recipe.id)} recipe={recipe} />
                 ))
               ) : (
-                <span></span>
+                <div className="flex items-center justify-center h-full w-full">
+                  <Empty>
+                    <EmptyHeader>
+                      <EmptyMedia variant="icon">
+                        <i className="fas fa-carrot"></i>
+                      </EmptyMedia>
+                      <EmptyTitle>No Recipes Yet</EmptyTitle>
+                      <EmptyDescription>
+                        You haven&apos;t created any recipes yet. Get started by
+                        creating your first recipe.
+                      </EmptyDescription>
+                    </EmptyHeader>
+                    <EmptyContent>
+                      <div className="flex">
+                        <Link href="/recipes/new">
+                          <Button>Create Recipe</Button>
+                        </Link>
+                      </div>
+                    </EmptyContent>
+                  </Empty>
+                </div>
               )}
             </div>
           )}

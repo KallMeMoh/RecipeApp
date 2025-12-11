@@ -2,13 +2,15 @@
 
 export default async function getAllRecipes(query?: string, category?: string) {
   try {
+    console.log('hhhhhhhhhhhhhhhhh', category);
+
     let endpoint = `${process.env.API_BASEURL}/recipes`;
     if (query && category) {
-      endpoint += `?title=${query}&category=${category}`;
+      endpoint += `?title=${query}&category_name=${category}`;
     } else if (query) {
       endpoint += `?title=${query}`;
     } else if (category) {
-      endpoint += `?category=${category}`;
+      endpoint += `?category_name=${category}`;
     }
     const recipeRes = await fetch(endpoint, {
       headers: {
@@ -19,7 +21,7 @@ export default async function getAllRecipes(query?: string, category?: string) {
     if (!recipeRes.ok) throw new Error('Server unreachable');
 
     const payload = await recipeRes.json();
-    console.log(payload);
+
     return {
       payload,
       error: null,

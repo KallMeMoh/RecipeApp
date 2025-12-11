@@ -21,13 +21,19 @@ const RecipesPage = async () => {
     [recipesRes.json(), categoryRes.json()]
   );
 
-  console.log(recipes, categories);
+  categories.unshift({
+    id: -1,
+    name: '',
+    slug: '',
+    created_at: '',
+    updated_at: '',
+  });
 
   return (
     <div className="pt-16 bg-secondary w-full min-h-screen">
       <div className="w-full lg:w-[80%] mx-auto p-2 md:p-4">
         <div className="flex flex-col">
-          <main className="flex flex-col items-center justify-center h-[30vh] md:h-[30vh]">
+          <main className="flex flex-col items-center justify-center h-[30vh] md:h-[35vh]">
             <h1 className="text-3xl md:text-6xl text-primary text-center font-bold mb-4 p-4">
               Explore our simple, healthy recipes
             </h1>

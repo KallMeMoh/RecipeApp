@@ -35,7 +35,7 @@ const SignUpPage = () => {
       const { payload, error } = await signUp(values);
       if (payload) {
         toast.success('You Registerd Successfully 👌', {
-          position: 'bottom-right',
+          position: 'top-center',
           duration: 2000,
         });
         router.push('/login');
@@ -45,12 +45,12 @@ const SignUpPage = () => {
     } catch (error) {
       if (error instanceof TypeError) {
         toast.error('Faild to send request, you might be offline!', {
-          position: 'bottom-right',
+          position: 'top-center',
           duration: 2000,
         });
       } else if (error instanceof Error) {
         toast.error(error?.message, {
-          position: 'bottom-right',
+          position: 'top-center',
           duration: 2000,
         });
       }

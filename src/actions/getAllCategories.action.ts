@@ -9,7 +9,6 @@ export default async function getAllCategories() {
     });
 
     const payload = await recipeRes.json();
-    console.log(payload);
 
     if (!payload.success) throw new Error(payload.message);
 

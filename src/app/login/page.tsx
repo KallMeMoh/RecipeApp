@@ -37,19 +37,19 @@ const SignInPage = () => {
 
       if (res?.ok) {
         toast.success('Logged In Successfully!', {
-          position: 'bottom-right',
+          position: 'top-center',
           duration: 2000,
         });
         window.location.href = '/'; // must reload to update session
       } else {
         toast.error(res?.error, {
-          position: 'bottom-right',
+          position: 'top-center',
           duration: 2000,
         });
       }
     } catch (_) {
       toast.error('Faild to send request, you might be offline!', {
-        position: 'bottom-right',
+        position: 'top-center',
         duration: 2000,
       });
     }
